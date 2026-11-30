@@ -1,4 +1,4 @@
-# Scorched Earth
+# Torrefied Terra Firma
 
 A browser remake of the classic artillery game. From 2 to 10 Players, each Human or Computer and
 each fighting for themselves, take Turns setting the Angle and Power of their Tank's barrel and
@@ -6,7 +6,7 @@ firing Weapons across rolling, destructible hills. Mind the Wind, and remember t
 Tank can't fire as hard. The last Tank standing wins the Round; the Player with the most Round Wins
 takes the Match.
 
-**Play it:** https://klongshore.github.io/Scorched-Earth/
+**Play it:** https://klongshore.github.io/Torrefied-Terra-Firma/
 
 ## Setting up a Match
 

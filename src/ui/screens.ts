@@ -243,7 +243,7 @@ export function showSetup(
     submit();
   });
 
-  panel(overlay, el("h1", "SCORCHED EARTH"), form, el("p", CONTROLS_REMINDER, "hint"));
+  panel(overlay, el("h1", "TORREFIED TERRA FIRMA"), form, el("p", CONTROLS_REMINDER, "hint"));
   start.focus();
   return submit;
 }

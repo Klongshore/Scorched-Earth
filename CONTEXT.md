@@ -1,4 +1,4 @@
-# Scorched Earth
+# Torrefied Terra Firma
 
 A faithful browser remake of the 1991 turn-based artillery game: tanks on destructible terrain take turns firing at each other until one remains.
 
