@@ -15,3 +15,9 @@
    sitting in dips.
 6. **Digging weapons:** Weapons that tunnel through hills to reach a buried or sheltered Tank.
 7. **Batteries:** an Item that restores some Health, and with it some Power, during a Round.
+8. **Guidance:** an Item that steers a Projectile toward the nearest Tank as it comes down.
+9. **Laser and plasma weapons:** straight-line Weapons that ignore gravity and Wind.
+10. **Shot trail:** leave a faint line showing where each Player's last shot went, to help with
+    aiming.
+11. **Teams:** let Players team up, so a Round ends when only one team is left.
+12. **Physics settings:** sliders on the Setup screen for gravity and air resistance.
