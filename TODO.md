@@ -8,3 +8,10 @@
    - **Random:** pick one of the other behaviours at random.
    - **Block:** it explodes on the wall as if it had hit the ground.
 2. **Randomize the landscape:** add a slider for more or less hilly versus flat terrain.
+3. **Shifting wind:** let the Wind change a little between Turns, instead of being set once per
+   Round.
+4. **Tank movement:** sell Fuel in the Shop so a Tank can drive to a better spot on its Turn.
+5. **Napalm:** a Weapon that spills burning liquid which flows downhill and pools around Tanks
+   sitting in dips.
+6. **Digging weapons:** Weapons that tunnel through hills to reach a buried or sheltered Tank.
+7. **Batteries:** an Item that restores some Health, and with it some Power, during a Round.
