@@ -72,6 +72,8 @@ has without limit.
 | Nuke         | 1      | $12,000 | 75 px        | 100                  |
 | MIRV         | 3      | $10,000 | 30 px        | 50                   |
 | Funky Bomb   | 2      | $7,000  | 30 px        | 50                   |
+| Death's Head | 1      | $20,000 | 45 px        | 70                   |
+| Leap Frog    | 3      | $7,500  | 30 px        | 50                   |
 | Baby Roller  | 10     | $5,000  | 20 px        | 30                   |
 | Roller       | 5      | $6,000  | 30 px        | 50                   |
 | Heavy Roller | 2      | $6,750  | 45 px        | 70                   |
@@ -79,11 +81,16 @@ has without limit.
 | Dirt Ball    | 5      | $5,000  | 35 px        | none                 |
 | Ton of Dirt  | 2      | $6,750  | 70 px        | none                 |
 
-Damage falls off from the centre of the Explosion to nothing at its edge.
+Damage falls off in a straight line from the centre of the Explosion to nothing at its edge:
+a Tank whose centre is halfway out from a Missile's Explosion takes 25. Splitting and bouncing
+Weapons can do this damage several times over, once for each Explosion.
 
 - **MIRV:** splits into 5 Missiles at the top of its arc, spread out sideways. One that hits
   something on the way up explodes as a single Missile.
-- **Funky Bomb:** explodes, then throws 6 to 8 Baby Missile bomblets in random directions.
+- **Death's Head:** like a MIRV, but splits into 5 Baby Nukes.
+- **Funky Bomb:** explodes like a Missile, then throws 6 to 8 Baby Missile bomblets in random directions.
+- **Leap Frog:** hops up to 3 times, exploding each time it lands. It stops hopping once it lands
+  on a Tank.
 - **Rollers** fly like any Weapon, but on touching the ground they roll downhill (on level ground,
   the way they were already moving) and explode when they reach a dip or a wall, touch a Tank, or
   have rolled for 8 seconds. A Roller that hits a Tank in mid-air explodes at once, and one that
