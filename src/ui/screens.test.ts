@@ -107,6 +107,7 @@ describe("Player choices on the Setup screen", () => {
       players: [{ kind: "computer", personality: "moron" }, { kind: "human" }],
       rounds: MAX_ROUNDS,
       startingMoney: 2_000,
+      testMode: false,
     });
   });
 
@@ -454,6 +455,10 @@ describe("formatMoney", () => {
     expect(formatMoney(2000)).toBe("$2,000");
     expect(formatMoney(12345)).toBe("$12,345");
     expect(formatMoney(1234567)).toBe("$1,234,567");
+  });
+
+  it("shows Test Mode's infinite Money as $∞", () => {
+    expect(formatMoney(Infinity)).toBe("$∞");
   });
 });
 

@@ -22,6 +22,11 @@ export interface MatchSetup {
   readonly rounds: number; // MIN_ROUNDS..MAX_ROUNDS
   readonly startingMoney?: number; // MIN_STARTING_MONEY..MAX_STARTING_MONEY; defaults to STARTING_MONEY
   readonly seed: number;
+  /**
+   * Test Mode, for trying things out: every Human has infinite Money and an indestructible
+   * Tank, and Computer Players never fire. Off by default.
+   */
+  readonly testMode?: boolean;
 }
 
 /** Whether the Shop is open before a Round, or the Round is being played. */
@@ -43,6 +48,8 @@ export class Match {
    * lent to every Round, so both carry from Round to Round.
    */
   private readonly loadout: Loadout;
+  /** See MatchSetup.testMode. */
+  readonly testMode: boolean;
   stage: MatchStage = { kind: "playing" };
   /** The Round being played, or the last one while the Shop is open; null before Round 1. */
   round: Round | null = null;
@@ -79,7 +86,11 @@ export class Match {
     this.players = createPlayers(setup.players);
     this.totalRounds = rounds;
     this.roundWins = this.players.map(() => 0);
-    this.money = this.players.map(() => startingMoney);
+    this.testMode = setup.testMode ?? false;
+    // Infinity buys anything and stays Infinity whatever is spent or earned.
+    this.money = this.players.map((p) =>
+      this.testMode && p.kind === "human" ? Infinity : startingMoney,
+    );
     this.earnedThisRound = this.players.map(() => 0);
     this.loadout = emptyLoadout(this.players);
     this.openShop();
@@ -149,6 +160,7 @@ export class Match {
       this.rng,
       this.loadout,
       this.flavourRng,
+      this.testMode,
     );
     this.stage = { kind: "playing" };
   }
