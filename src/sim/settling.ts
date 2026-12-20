@@ -26,6 +26,8 @@ export function settleTick(
   openParachute: (playerId: number) => boolean = () => false,
   /** Told about what is worth hearing: dirt moving, a Parachute opening. */
   record: (cue: Cue) => void = () => {},
+  /** Tanks that take no harm (Test Mode): one reaching the bottom of the field rests there. */
+  invulnerable: (playerId: number) => boolean = () => false,
 ): boolean {
   let moved = false;
   let dirtMoved = 0;
@@ -37,7 +39,12 @@ export function settleTick(
   if (dirtMoved > 0) record({ kind: "dirtMoving", amount: dirtMoved });
   for (const t of tanks) {
     if (!isAlive(t)) continue;
-    for (let i = 0; i < TANK_FALL_PIXELS_PER_TICK && !isSupported(t, terrain); i++) {
+    const safe = invulnerable(t.playerId);
+    for (
+      let i = 0;
+      i < TANK_FALL_PIXELS_PER_TICK && !isSupported(t, terrain) && !(safe && t.y >= terrain.height);
+      i++
+    ) {
       t.y += 1;
       t.fallen += 1;
       moved = true;
@@ -49,7 +56,7 @@ export function settleTick(
       // Any dirt resting on the Tank falls after it.
       terrain.markUnsettled(t.x - TANK_HALF_WIDTH, t.x + TANK_HALF_WIDTH);
     }
-    if (t.y >= terrain.height) t.health = 0;
+    if (t.y >= terrain.height && !safe) t.health = 0;
   }
   return moved;
 }
@@ -71,11 +78,13 @@ export function landTanks(
   tanks: Tank[],
   /** Told about each Tank that lands. */
   record: (cue: Cue) => void = () => {},
+  /** Tanks that take no Fall Damage (Test Mode). */
+  invulnerable: (playerId: number) => boolean = () => false,
 ): boolean {
   let destroyed = false;
   for (const t of tanks) {
     if (isAlive(t) && t.fallen > 0) {
-      const damage = t.parachute ? 0 : fallDamage(t.fallen);
+      const damage = t.parachute || invulnerable(t.playerId) ? 0 : fallDamage(t.fallen);
       t.health = Math.max(0, t.health - damage);
       record({ kind: "tankLanded", x: t.x, fallDamage: damage });
       clampAim(t);

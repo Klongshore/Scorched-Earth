@@ -32,6 +32,23 @@ describe("Starting Money", () => {
   });
 });
 
+describe("Test Mode", () => {
+  it("gives Humans infinite Money that never runs out, and Computer Players the usual amount", () => {
+    const match = new Match({ players: [human, moron], rounds: 2, seed: 1, testMode: true });
+    expect(match.money[0]).toBe(Infinity);
+    for (let i = 0; i < 50; i++) match.buy(0, "Nuke");
+    expect(match.money[0]).toBe(Infinity);
+    expect(match.inventoryOf(0).count("Nuke")).toBeGreaterThan(0);
+    expect(match.money[1]).toBeLessThan(2_000);
+  });
+
+  it("is off by default", () => {
+    const match = new Match({ players: [human, human], rounds: 1, seed: 1 });
+    expect(match.testMode).toBe(false);
+    expect(match.money).toEqual([2_000, 2_000]);
+  });
+});
+
 const human: PlayerSetup = { kind: "human" };
 const moron: PlayerSetup = { kind: "computer", personality: "moron" };
 

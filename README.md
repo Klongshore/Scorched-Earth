@@ -17,6 +17,8 @@ The Setup screen asks for:
 - **One dropdown per Player:** Human, or a Computer Player with one of the Personalities below.
   Each Player is shown in their own colour.
 - **Rounds:** how many Rounds the Match lasts, from 1 to 99 (default 10).
+- **Test Mode:** for trying things out (off by default). Every Human has infinite Money and a Tank
+  that can't be damaged, and Computer Players think, then pass their Turn without firing.
 
 Press `Enter` or **Start** to begin. Each Round the Turn order is shuffled, and destroyed Tanks are
 skipped.
