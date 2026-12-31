@@ -92,6 +92,12 @@ export class Round {
 
   private readonly players: readonly Player[];
   private readonly humanIds: ReadonlySet<number>;
+  /** Test Mode: Humans' Tanks take no harm and Computer Players pass instead of firing. */
+  readonly testMode: boolean;
+  /** playerIds whose Tanks take no harm: every Human in Test Mode, otherwise none. */
+  private readonly invulnerableIds: ReadonlySet<number>;
+  private readonly isInvulnerable = (playerId: number): boolean =>
+    this.invulnerableIds.has(playerId);
   private readonly rng: Rng;
   /**
    * Randomness for cosmetic choices only (ADR 0003); nothing that can affect the outcome draws
@@ -126,10 +132,13 @@ export class Round {
     rng: Rng,
     loadout: Loadout = emptyLoadout(players),
     flavourRng: Rng = new Rng(0),
+    testMode = false,
   ) {
     this.number = number;
     this.players = players;
     this.humanIds = new Set(players.filter((p) => p.kind === "human").map((p) => p.id));
+    this.testMode = testMode;
+    this.invulnerableIds = testMode ? this.humanIds : new Set();
     this.rng = rng;
     this.flavourRng = flavourRng;
     this.loadout = loadout;
@@ -252,7 +261,11 @@ export class Round {
       case "aiming":
         if (phase.thinkTicks !== null) {
           phase.thinkTicks -= 1;
-          if (phase.thinkTicks <= 0) this.fire();
+          if (phase.thinkTicks <= 0) {
+            // In Test Mode a Computer Player thinks, then passes its Turn without firing.
+            if (this.testMode) this.endTurn();
+            else this.fire();
+          }
         }
         break;
       case "resolving":
@@ -272,8 +285,9 @@ export class Round {
             this.tanks,
             (id) => this.useParachute(id),
             (cue) => this.cues.record(cue),
+            this.isInvulnerable,
           ) &&
-          !landTanks(this.terrain, this.tanks, (cue) => this.cues.record(cue))
+          !landTanks(this.terrain, this.tanks, (cue) => this.cues.record(cue), this.isInvulnerable)
         ) {
           this.paySettling(this.healthBeforeSettling);
           this.healthBeforeSettling = null;
@@ -467,7 +481,7 @@ export class Round {
   /** Detonate a Weapon (the Projectile's own by default) at (x, y), crediting its firer's earnings. */
   private explode(p: Projectile, x: number, y: number, weapon: Weapon = p.weapon): Explosion {
     const shieldsBefore = this.tanks.map((t) => t.shield?.strength ?? null);
-    const explosion = detonate(x, y, weapon, this.terrain, this.tanks);
+    const explosion = detonate(x, y, weapon, this.terrain, this.tanks, this.isInvulnerable);
     this.recordShieldCues(shieldsBefore);
     this.cues.record({
       kind: "exploded",

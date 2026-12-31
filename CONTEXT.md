@@ -26,6 +26,10 @@ _Avoid_: Point, score, victory
 A Round in which no Tank survives, so no Player earns a Round Win.
 _Avoid_: Tie, stalemate
 
+**Test Mode**:
+A Setup option for trying things out: every Human has infinite Money and a Tank that takes no harm, and every Computer Player passes its Turn instead of firing.
+_Avoid_: Cheat mode, debug mode, god mode
+
 ### Participants
 
 **Player**:

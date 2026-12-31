@@ -2477,3 +2477,46 @@ describe("Round flight cues", () => {
     expect(count(cues, "scattered")).toBe(0);
   });
 });
+
+describe("Test Mode", () => {
+  function testRound(players: PlayerSetup[], seed = 1): Round {
+    const list = createPlayers(players);
+    return new Round(1, list, new Rng(seed), emptyLoadout(list), new Rng(0), true);
+  }
+
+  it("leaves a Human's Tank unharmed by its own shot", () => {
+    const round = testRound([HUMAN, HUMAN]);
+    round.wind = 0;
+    round.terrain.flatten(0, FIELD_WIDTH - 1, GROUND);
+    for (const [i, t] of round.tanks.entries()) {
+      t.x = 100 + i * 300;
+      t.y = GROUND;
+    }
+    const firer = round.currentTank();
+    fireStraightUp(round, firer);
+    runUntil(round, (r) => r.phase.kind === "aiming");
+    expect(firer.health).toBe(MAX_HEALTH);
+  });
+
+  it("spares a Human's Tank Fall Damage and sinking off the bottom of the field", () => {
+    const round = testRound([HUMAN, HUMAN]);
+    const tank = round.currentTank();
+    for (let y = 0; y < round.terrain.height; y++) {
+      for (let x = tank.x - 20; x <= tank.x + 20; x++) round.terrain.set(x, y, false);
+    }
+    round.phase = { kind: "settling" };
+    runUntil(round, (r) => r.phase.kind !== "settling");
+    expect(tank.health).toBe(MAX_HEALTH);
+    expect(tank.y).toBe(round.terrain.height);
+  });
+
+  it("has Computer Players think, then pass their Turn without firing", () => {
+    const round = testRound([MORON, MORON]);
+    const first = round.currentPlayerId;
+    expect(round.isComputerThinking).toBe(true);
+    runUntil(round, (r) => r.currentPlayerId !== first);
+    expect(round.isComputerThinking).toBe(true);
+    expect(round.drainCues().some((c) => c.kind === "fired")).toBe(false);
+    for (const t of round.tanks) expect(t.health).toBe(MAX_HEALTH);
+  });
+});

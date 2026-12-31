@@ -202,6 +202,7 @@ export class Game {
       players: choice.players,
       rounds: choice.rounds,
       startingMoney: choice.startingMoney,
+      testMode: choice.testMode,
       seed: this.options.seed ?? Date.now() >>> 0,
     });
     this.shopOrPlay();

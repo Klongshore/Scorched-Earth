@@ -31,6 +31,8 @@ export function detonate(
   weapon: Weapon,
   terrain: Terrain,
   tanks: Tank[],
+  /** Tanks this Explosion leaves untouched, Health and Shield alike (Test Mode). */
+  invulnerable: (playerId: number) => boolean = () => false,
 ): Explosion {
   if (weapon.kind === "dirt") {
     terrain.fillCircle(x, y, weapon.radius, (cx, cy) => tanks.some((t) => occupiesCell(t, cx, cy)));
@@ -38,7 +40,7 @@ export function detonate(
   }
   const hits: HealthLoss[] = [];
   for (const t of tanks) {
-    if (!isAlive(t)) continue;
+    if (!isAlive(t) || invulnerable(t.playerId)) continue;
     const c = centre(t);
     const distance = Math.hypot(c.x - x, c.y - y);
     const before = t.health;

@@ -19,6 +19,8 @@ The Setup screen asks for:
 - **Rounds:** how many Rounds the Match lasts, from 1 to 99 (default 10).
 - **Starting Money:** how much Money every Player starts the Match with, from $0 to $1,000,000
   (default $10,000).
+- **Test Mode:** for trying things out (off by default). Every Human has infinite Money and a Tank
+  that can't be damaged, and Computer Players think, then pass their Turn without firing.
 
 Press `Enter` or **Start** to begin. Each Round the Turn order is shuffled, and destroyed Tanks are
 skipped.

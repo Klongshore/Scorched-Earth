@@ -20,6 +20,8 @@ export interface SetupChoice {
   readonly players: readonly PlayerSetup[]; // one per Player, in order
   readonly rounds: number;
   readonly startingMoney: number;
+  /** Test Mode: Humans get infinite Money and indestructible Tanks; Computer Players never fire. */
+  readonly testMode: boolean;
 }
 
 /** The choices each Player's dropdown offers, in display order. */
@@ -74,16 +76,19 @@ export function setupChoiceFrom(
   optionValues: readonly string[],
   rounds: string,
   startingMoney: string = String(STARTING_MONEY),
+  testMode = false,
 ): SetupChoice {
   return {
     players: optionValues.map(setupFromOption),
     rounds: clampRounds(rounds),
     startingMoney: clampStartingMoney(startingMoney),
+    testMode,
   };
 }
 
 /** Money as shown to Players: a dollar sign, a thousands separator and no decimals. */
 export function formatMoney(amount: number): string {
+  if (amount === Infinity) return "$∞"; // a Human's Money in Test Mode
   return `$${String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 }
 
@@ -220,10 +225,17 @@ export function showSetup(
   });
   moneyLabel.append(el("span", "Starting Money ($)"), money);
 
+  const testLabel = el("label");
+  const test = el("input");
+  test.type = "checkbox";
+  test.name = "testMode";
+  testLabel.title = "Humans get infinite Money and can't be damaged; Computer Players never fire";
+  testLabel.append(el("span", "Test Mode"), test);
+
   const start = el("button", "Start");
   start.type = "submit";
   start.autofocus = true;
-  form.append(roundsLabel, moneyLabel, start);
+  form.append(roundsLabel, moneyLabel, testLabel, start);
 
   const submit = startOnce(
     () =>
@@ -231,6 +243,7 @@ export function showSetup(
         selects.map((s) => s.value),
         rounds.value,
         money.value,
+        test.checked,
       ),
     (choice) => {
       rounds.value = String(choice.rounds);
