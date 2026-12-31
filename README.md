@@ -17,6 +17,8 @@ The Setup screen asks for:
 - **One dropdown per Player:** Human, or a Computer Player with one of the Personalities below.
   Each Player is shown in their own colour.
 - **Rounds:** how many Rounds the Match lasts, from 1 to 99 (default 10).
+- **Starting Money:** how much Money every Player starts the Match with, from $0 to $1,000,000
+  (default $10,000).
 
 Press `Enter` or **Start** to begin. Each Round the Turn order is shuffled, and destroyed Tanks are
 skipped.
@@ -42,13 +44,13 @@ Health, along with the Wind and the Round.
 
 ## Money and the Shop
 
-Every Player starts the Match with **$2,000** and earns more in battle: **$50** for each point of
-Health removed from another Tank, **$2,000** for each other Tank destroyed, and **$5,000** for a
-Round Win. This counts Health removed and Tanks destroyed during Settling too, such as Fall Damage
-or a Tank falling to the bottom of the field: the Player whose Turn it is earns for them. Harming
-your own Tank earns nothing, damage a Shield absorbs earns nothing, and a Draw pays no Round Win
-bonus. The Round results show what each Player earned that Round and their total. Money is only
-for spending: Round Wins alone decide the Match.
+Every Player starts the Match with the Starting Money chosen at Setup (**$10,000** unless changed)
+and earns more in battle: **$50** for each point of Health removed from another Tank, **$2,000** for
+each other Tank destroyed, and **$5,000** for a Round Win. This counts Health removed and Tanks
+destroyed during Settling too, such as Fall Damage or a Tank falling to the bottom of the field: the
+Player whose Turn it is earns for them. Harming your own Tank earns nothing, damage a Shield absorbs
+earns nothing, and a Draw pays no Round Win bonus. The Round results show what each Player earned
+that Round and their total. Money is only for spending: Round Wins alone decide the Match.
 
 The **Shop** opens before every Round, including the first. Each Human gets their own Shop screen
 in Player order, showing their Money and every Weapon and Item on sale with its Bundle (how many
